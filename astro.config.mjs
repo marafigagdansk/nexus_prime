@@ -2,14 +2,13 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import tailwind from '@astrojs/tailwind';
 import { defineConfig, fontProviders } from 'astro/config';
-
-import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://example.com',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap(), tailwind()],
 
   fonts: [
       {
@@ -35,8 +34,4 @@ export default defineConfig({
           },
       },
 	],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });
