@@ -1,0 +1,192 @@
+---
+// sobre.astro - Página Institucional "Sobre a Nexus Prime"
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Modal from '../components/Modal.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead
+      title="Sobre a Nexus Prime | Estratégia Financeira de Alto Padrão"
+      description="Conheça a Nexus Prime: a consultoria financeira B2B que conecta estratégia, finanças e resultados. Nossa missão, valores e visão para o futuro da sua empresa."
+    />
+  </head>
+  <body class="bg-[#F8FAFC]">
+    <Header />
+
+    <main id="main-content" tabindex="-1">
+
+      <!-- ─── HERO INSTITUCIONAL ─────────────────────────────────── -->
+      <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#032542] via-[#0a3a5e] to-[#032542]">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#2d8bba]/8 blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-[#326084]/10 blur-3xl"></div>
+        </div>
+        <div class="container-nexus relative z-10">
+          <div class="max-w-3xl">
+            <span class="inline-block bg-[#2d8bba]/20 border border-[#2d8bba]/30 text-[#2d8bba] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
+              Nossa Identidade
+            </span>
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white leading-tight mb-6">
+              O Significado por Trás<br />
+              do <span class="text-[#2d8bba]">Nexus Prime</span>
+            </h1>
+            <p class="text-white/70 text-xl leading-relaxed max-w-2xl">
+              Cada palavra do nosso nome carrega um propósito claro e uma promessa de excelência para os seus negócios.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SIGNIFICADO DA MARCA ───────────────────────────────── -->
+      <section class="py-20 bg-white" aria-labelledby="significado-titulo">
+        <div class="container-nexus">
+          <h2 id="significado-titulo" class="sr-only">Identidade e Propósito da Nexus Prime</h2>
+          <div class="grid md:grid-cols-2 gap-12">
+
+            <!-- Nexus -->
+            <div class="relative group">
+              <div class="bg-[#F8FAFC] border border-[#326084]/12 rounded-2xl p-10 h-full hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+                <div class="text-[#2d8bba]/15 font-black text-8xl leading-none absolute top-6 right-8 select-none">N</div>
+                <div class="w-14 h-14 rounded-2xl bg-[#032542] flex items-center justify-center mb-6 shadow-md">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#2d8bba" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="#2d8bba" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linejoin="round" opacity="0.6"/>
+                  </svg>
+                </div>
+                <div class="text-[#2d8bba] text-xs font-semibold uppercase tracking-widest mb-2">Nexus</div>
+                <h3 class="text-[#032542] text-2xl font-extrabold mb-4">Conexão & Estratégia</h3>
+                <p class="text-[#326084] leading-relaxed">
+                  Do latim <em>nexus</em>, significa <strong class="text-[#032542]">"ligação, vínculo, conexão"</strong>. Somos o elo estratégico entre a situação atual da sua empresa e os resultados que você deseja alcançar. Conectamos pessoas, processos e finanças em uma visão integrada e coesa do negócio.
+                </p>
+              </div>
+            </div>
+
+            <!-- Prime -->
+            <div class="relative group">
+              <div class="bg-[#032542] rounded-2xl p-10 h-full hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+                <div class="text-white/5 font-black text-8xl leading-none absolute top-6 right-8 select-none">P</div>
+                <div class="w-14 h-14 rounded-2xl bg-[#2d8bba] flex items-center justify-center mb-6 shadow-md">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="text-[#2d8bba] text-xs font-semibold uppercase tracking-widest mb-2">Prime</div>
+                <h3 class="text-white text-2xl font-extrabold mb-4">Excelência & Alto Padrão</h3>
+                <p class="text-white/70 leading-relaxed">
+                  <em>Prime</em> significa <strong class="text-white">"principal, de primeira qualidade, o melhor"</strong>. É a nossa promessa de entrega: técnica impecável, análises profundas e soluções que realmente transformam a gestão empresarial. Não nos contentamos com o adequado — buscamos o excepcional.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── MISSÃO, VALORES E VISÃO ────────────────────────────── -->
+      <section class="py-20 bg-[#F8FAFC]" aria-labelledby="cultura-titulo">
+        <div class="container-nexus">
+          <div class="text-center mb-14">
+            <div class="flex justify-center mb-4">
+              <div class="section-divider mx-auto"></div>
+            </div>
+            <span class="text-[#2d8bba] text-sm font-semibold uppercase tracking-widest">Nossa Cultura</span>
+            <h2 id="cultura-titulo" class="text-3xl sm:text-4xl font-extrabold text-[#032542] mt-3 leading-tight">
+              Os Pilares que Nos Guiam
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Missão -->
+            <div class="bg-white border border-[#326084]/12 rounded-2xl p-8 hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-[#2d8bba]/10 flex items-center justify-center mb-5">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#2d8bba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="text-[#2d8bba] text-xs font-semibold uppercase tracking-widest mb-2">Missão</div>
+              <h3 class="text-[#032542] text-xl font-bold mb-4">Impulsionar o Crescimento</h3>
+              <p class="text-[#326084] text-sm leading-relaxed">
+                Transformar a gestão empresarial através de inteligência financeira e auditoria de processos, entregando soluções que geram crescimento estruturado, eficiência e lucro sustentável para nossos clientes.
+              </p>
+            </div>
+
+            <!-- Valores -->
+            <div class="bg-[#032542] rounded-2xl p-8 hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-[#2d8bba]/20 flex items-center justify-center mb-5">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#2d8bba" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="text-[#2d8bba] text-xs font-semibold uppercase tracking-widest mb-2">Valores</div>
+              <h3 class="text-white text-xl font-bold mb-4">Excelência & Transparência</h3>
+              <ul class="space-y-3 list-none m-0 p-0">
+                {[
+                  'Excelência técnica em cada entrega',
+                  'Transparência total nas análises',
+                  'Ética e integridade inegociáveis',
+                  'Foco em resultados mensuráveis',
+                  'Parceria de longo prazo com clientes',
+                ].map((valor) => (
+                  <li class="flex items-start gap-2.5 text-sm text-white/70">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-0.5" aria-hidden="true">
+                      <path d="M20 6L9 17L4 12" stroke="#2d8bba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {valor}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Visão -->
+            <div class="bg-white border border-[#326084]/12 rounded-2xl p-8 hover:shadow-glass hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-[#032542]/8 flex items-center justify-center mb-5">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#032542" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="3" stroke="#032542" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="text-[#032542] text-xs font-semibold uppercase tracking-widest mb-2">Visão</div>
+              <h3 class="text-[#032542] text-xl font-bold mb-4">Referência em Soluções Financeiras</h3>
+              <p class="text-[#326084] text-sm leading-relaxed">
+                Ser reconhecida como a principal referência em consultoria financeira e auditoria de processos, impactando positivamente o crescimento e a perenidade de empresas em todo o Brasil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── CTA FINAL ──────────────────────────────────────────── -->
+      <section class="py-16 bg-white">
+        <div class="container-nexus text-center">
+          <h2 class="text-3xl font-extrabold text-[#032542] mb-4">
+            Pronto para Conectar Estratégia e Resultados?
+          </h2>
+          <p class="text-[#326084] text-lg mb-8 max-w-xl mx-auto">
+            Agende um diagnóstico estratégico gratuito e descubra como a Nexus Prime pode transformar a gestão da sua empresa.
+          </p>
+          <button
+            onclick="window.openDiagnosticoModal()"
+            class="btn-primary text-base"
+            aria-haspopup="dialog"
+            aria-controls="modal-diagnostico"
+          >
+            Solicitar Diagnóstico Gratuito
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+    <Modal />
+  </body>
+</html>

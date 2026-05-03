@@ -1,0 +1,260 @@
+---
+// Modal.astro - Modal de Diagnóstico Estratégico
+// Ativado pelos botões "Diagnóstico" no Header e nas seções de CTA
+// O estado visual é controlado por JS via window.openDiagnosticoModal()
+---
+
+<!-- ─── OVERLAY DO MODAL ──────────────────────────────────────────────── -->
+<div
+  id="modal-diagnostico"
+  class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-titulo"
+  aria-describedby="modal-descricao"
+>
+  <!-- Fundo escuro com blur -->
+  <div
+    id="modal-backdrop"
+    class="absolute inset-0 bg-[#032542]/60 backdrop-blur-sm"
+    onclick="window.closeDiagnosticoModal()"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Container do conteúdo -->
+  <div
+    id="modal-content"
+    class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0"
+  >
+    <!-- ─── CABEÇALHO DO MODAL ──────────────────────────────── -->
+    <div class="bg-[#032542] px-8 py-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <!-- Ícone de diagnóstico -->
+            <div class="w-8 h-8 rounded-lg bg-[#2d8bba]/20 flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>
+                <rect x="9" y="3" width="6" height="4" rx="1" stroke="#2d8bba" stroke-width="2"/>
+                <path d="M9 12h6M9 16h4" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-[#2d8bba] text-xs font-semibold uppercase tracking-widest">Nexus Prime</span>
+          </div>
+          <h2 id="modal-titulo" class="text-white text-xl font-bold leading-snug">
+            Diagnóstico Estratégico
+          </h2>
+          <p id="modal-descricao" class="text-white/70 text-sm mt-1">
+            Preencha e entraremos em contato em até 24 horas.
+          </p>
+        </div>
+        <!-- Botão fechar -->
+        <button
+          id="modal-close-btn"
+          onclick="window.closeDiagnosticoModal()"
+          class="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-colors ml-4 mt-1 flex-shrink-0"
+          aria-label="Fechar modal"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── FORMULÁRIO DE CONTATO ──────────────────────────── -->
+    <form
+      id="form-diagnostico"
+      class="px-8 py-6 space-y-4"
+      novalidate
+      onsubmit="handleDiagnosticoSubmit(event)"
+    >
+      <!-- Nome da empresa -->
+      <div class="space-y-1.5">
+        <label for="field-empresa" class="block text-sm font-semibold text-[#032542]">
+          Nome da Empresa <span class="text-[#2d8bba]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-empresa"
+          name="empresa"
+          placeholder="Ex: Grupo Acme Ltda."
+          required
+          class="w-full px-4 py-3 rounded-lg border border-[#326084]/25 bg-[#F8FAFC] text-[#032542] text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2d8bba]/40 focus:border-[#2d8bba] transition-all duration-200"
+        />
+      </div>
+
+      <!-- Nome do responsável -->
+      <div class="space-y-1.5">
+        <label for="field-nome" class="block text-sm font-semibold text-[#032542]">
+          Seu Nome <span class="text-[#2d8bba]">*</span>
+        </label>
+        <input
+          type="text"
+          id="field-nome"
+          name="nome"
+          placeholder="Ex: João da Silva"
+          required
+          class="w-full px-4 py-3 rounded-lg border border-[#326084]/25 bg-[#F8FAFC] text-[#032542] text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2d8bba]/40 focus:border-[#2d8bba] transition-all duration-200"
+        />
+      </div>
+
+      <!-- E-mail -->
+      <div class="space-y-1.5">
+        <label for="field-email" class="block text-sm font-semibold text-[#032542]">
+          E-mail Corporativo <span class="text-[#2d8bba]">*</span>
+        </label>
+        <input
+          type="email"
+          id="field-email"
+          name="email"
+          placeholder="joao@suaempresa.com.br"
+          required
+          class="w-full px-4 py-3 rounded-lg border border-[#326084]/25 bg-[#F8FAFC] text-[#032542] text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2d8bba]/40 focus:border-[#2d8bba] transition-all duration-200"
+        />
+      </div>
+
+      <!-- Telefone -->
+      <div class="space-y-1.5">
+        <label for="field-telefone" class="block text-sm font-semibold text-[#032542]">
+          Telefone / WhatsApp
+        </label>
+        <input
+          type="tel"
+          id="field-telefone"
+          name="telefone"
+          placeholder="(51) 99999-0000"
+          class="w-full px-4 py-3 rounded-lg border border-[#326084]/25 bg-[#F8FAFC] text-[#032542] text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2d8bba]/40 focus:border-[#2d8bba] transition-all duration-200"
+        />
+      </div>
+
+      <!-- Área de interesse -->
+      <div class="space-y-1.5">
+        <label for="field-interesse" class="block text-sm font-semibold text-[#032542]">
+          Principal Desafio
+        </label>
+        <select
+          id="field-interesse"
+          name="interesse"
+          class="w-full px-4 py-3 rounded-lg border border-[#326084]/25 bg-[#F8FAFC] text-[#032542] text-sm focus:outline-none focus:ring-2 focus:ring-[#2d8bba]/40 focus:border-[#2d8bba] transition-all duration-200"
+        >
+          <option value="">Selecione uma área...</option>
+          <option value="reestruturacao">Reestruturação Financeira</option>
+          <option value="valuation">Valuation & M&A</option>
+          <option value="auditoria">Auditoria de Processos</option>
+          <option value="planejamento">Planejamento Estratégico</option>
+          <option value="compliance">Compliance e Gestão de Riscos</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+
+      <!-- Feedback de erro -->
+      <div id="form-error" class="hidden text-red-600 text-sm font-medium bg-red-50 rounded-lg px-4 py-2.5"></div>
+
+      <!-- Botão de envio -->
+      <button
+        type="submit"
+        id="btn-enviar-diagnostico"
+        class="btn-primary w-full mt-2"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Solicitar Diagnóstico Gratuito
+      </button>
+
+      <p class="text-center text-xs text-gray-400 pt-1">
+        Suas informações são confidenciais e nunca serão compartilhadas.
+      </p>
+    </form>
+
+    <!-- ─── ESTADO DE SUCESSO ─────────────────────────────── -->
+    <div id="form-sucesso" class="hidden px-8 py-10 text-center">
+      <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 6L9 17L4 12" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="text-[#032542] text-xl font-bold mb-2">Solicitação Enviada!</h3>
+      <p class="text-gray-500 text-sm mb-6">
+        Obrigado! Nossa equipe entrará em contato em até 24 horas úteis para agendar o seu diagnóstico estratégico.
+      </p>
+      <button onclick="window.closeDiagnosticoModal()" class="btn-primary">
+        Fechar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── Controle do Modal de Diagnóstico ──────────────────────────────
+
+  const modal = document.getElementById('modal-diagnostico');
+  const modalContent = document.getElementById('modal-content');
+
+  // Expõe funções globalmente para uso nos botões inline
+  window.openDiagnosticoModal = function () {
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+    // Aguarda um frame para aplicar a animação
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modalContent?.classList.remove('scale-95', 'opacity-0');
+        modalContent?.classList.add('scale-100', 'opacity-100');
+      });
+    });
+    document.body.style.overflow = 'hidden';
+    // Foco no primeiro campo para acessibilidade
+    setTimeout(() => {
+      (document.getElementById('field-empresa') as HTMLInputElement)?.focus();
+    }, 150);
+  };
+
+  window.closeDiagnosticoModal = function () {
+    modalContent?.classList.remove('scale-100', 'opacity-100');
+    modalContent?.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+      document.body.style.overflow = '';
+    }, 250);
+  };
+
+  // Fecha com tecla ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
+      window.closeDiagnosticoModal();
+    }
+  });
+
+  // Lógica de envio do formulário (esqueleto - adaptar para backend real)
+  window.handleDiagnosticoSubmit = function (e: Event) {
+    e.preventDefault();
+    const form = document.getElementById('form-diagnostico') as HTMLFormElement;
+    const errorEl = document.getElementById('form-error');
+    const btn = document.getElementById('btn-enviar-diagnostico') as HTMLButtonElement;
+
+    // Validação básica
+    const empresa = (document.getElementById('field-empresa') as HTMLInputElement)?.value.trim();
+    const nome = (document.getElementById('field-nome') as HTMLInputElement)?.value.trim();
+    const email = (document.getElementById('field-email') as HTMLInputElement)?.value.trim();
+
+    if (!empresa || !nome || !email) {
+      if (errorEl) {
+        errorEl.textContent = 'Por favor, preencha os campos obrigatórios.';
+        errorEl.classList.remove('hidden');
+      }
+      return;
+    }
+
+    // Simula envio (substituir por fetch real para o backend)
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    setTimeout(() => {
+      form.classList.add('hidden');
+      document.getElementById('form-sucesso')?.classList.remove('hidden');
+      btn.disabled = false;
+    }, 1200);
+  };
+</script>

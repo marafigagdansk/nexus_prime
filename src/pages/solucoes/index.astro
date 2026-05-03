@@ -1,0 +1,189 @@
+---
+
+// solucoes/index.astro - Hub de Soluções da Nexus Prime
+// Grid com os 9 cards de serviços especializados
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Modal from '../../components/Modal.astro';
+import '../../styles/global.css';
+
+// Dados dos 9 serviços
+const servicos = [
+  {
+    id: 'reestruturacao-financeira',
+    icone: `<path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>`,
+    titulo: 'Reestruturação Financeira',
+    resumo: 'Recuperação e reorganização das finanças corporativas para restaurar a saúde financeira e a capacidade de investimento.',
+    pilares: ['Diagnóstico financeiro', 'Renegociação de dívidas', 'Fluxo de caixa'],
+  },
+  {
+    id: 'valuation-ma',
+    icone: `<path d="M13 17l5-5-5-5M6 17l5-5-5-5" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>`,
+    titulo: 'Valuation & M&A',
+    resumo: 'Avaliação precisa do valor de empresas e suporte especializado em fusões, aquisições e desinvestimentos estratégicos.',
+    pilares: ['Laudos de Valuation', 'Due Diligence', 'Negociação estratégica'],
+  },
+  {
+    id: 'auditoria-processos',
+    icone: `<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="#2d8bba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    titulo: 'Auditoria de Processos',
+    resumo: 'Análise detalhada dos fluxos operacionais para identificar ineficiências, gargalos e oportunidades de melhoria.',
+    pilares: ['Mapeamento de processos', 'Análise de eficiência', 'Relatórios executivos'],
+  },
+  {
+    id: 'compliance',
+    icone: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" stroke="#2d8bba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    titulo: 'Compliance & Gestão de Riscos',
+    resumo: 'Implementação de programas de conformidade regulatória e gestão proativa de riscos para proteger o seu negócio.',
+    pilares: ['Análise de conformidade', 'Gestão de riscos', 'Treinamento de equipes'],
+  },
+  {
+    id: 'planejamento-tributario',
+    icone: `<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#2d8bba" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="#2d8bba" stroke-width="2"/>`,
+    titulo: 'Planejamento Tributário',
+    resumo: 'Estratégias legais de otimização fiscal para reduzir a carga tributária e aumentar a competitividade da empresa.',
+    pilares: ['Elisão fiscal', 'Recuperação de créditos', 'Planejamento sucessório'],
+  },
+  {
+    id: 'gestao-financeira',
+    icone: `<path d="M18 20V10M12 20V4M6 20v-6" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>`,
+    titulo: 'Gestão Financeira Integrada',
+    resumo: 'Implantação de sistemas e processos de gestão financeira para aumentar a previsibilidade e o controle do negócio.',
+    pilares: ['Controladoria', 'Orçamento empresarial', 'Indicadores financeiros'],
+  },
+  {
+    id: 'planejamento-estrategico',
+    icone: `<circle cx="12" cy="12" r="10" stroke="#2d8bba" stroke-width="2"/><path d="M12 8v4l3 3" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>`,
+    titulo: 'Planejamento Estratégico',
+    resumo: 'Desenvolvimento de planos estratégicos de longo prazo alinhados aos objetivos de negócio e às condições de mercado.',
+    pilares: ['Análise SWOT', 'OKRs e metas', 'Roadmap executivo'],
+  },
+  {
+    id: 'gestao-custos',
+    icone: `<path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#2d8bba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    titulo: 'Gestão e Redução de Custos',
+    resumo: 'Identificação e eliminação de desperdícios para melhorar as margens e a rentabilidade operacional da empresa.',
+    pilares: ['Análise de custos', 'Benchmarking setorial', 'Plano de redução'],
+  },
+  {
+    id: 'due-diligence',
+    icone: `<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="#2d8bba" stroke-width="2" stroke-linecap="round"/>`,
+    titulo: 'Due Diligence',
+    resumo: 'Investigação aprofundada de empresas para subsidiar decisões de investimento, aquisição e parcerias estratégicas.',
+    pilares: ['Due Diligence financeira', 'Due Diligence operacional', 'Relatório de riscos'],
+  },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead
+      title="Soluções | Nexus Prime — Consultoria Financeira B2B"
+      description="Conheça as 9 soluções especializadas da Nexus Prime: Reestruturação Financeira, Valuation, Auditoria de Processos, Compliance, Planejamento Tributário e muito mais."
+    />
+  </head>
+  <body class="bg-[#F8FAFC]">
+    <Header />
+
+    <main id="main-content" tabindex="-1">
+
+      <!-- ─── HERO DA PÁGINA ───────────────────────────────────────── -->
+      <section class="relative pt-32 pb-16 bg-gradient-to-br from-[#032542] via-[#0a3a5e] to-[#032542] overflow-hidden">
+        <!-- Decoração de fundo -->
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div class="absolute -top-20 right-0 w-96 h-96 rounded-full bg-[#2d8bba]/10 blur-3xl"></div>
+          <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-[#2d8bba]/5 blur-3xl"></div>
+        </div>
+        <div class="container-nexus relative z-10 text-center">
+          <span class="inline-block bg-[#2d8bba]/20 border border-[#2d8bba]/30 text-[#2d8bba] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+            Portfólio Completo
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-5 leading-tight">
+            Nossas <span class="text-[#2d8bba]">9 Soluções</span> Especializadas
+          </h1>
+          <p class="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
+            Do diagnóstico à execução, oferecemos soluções integradas que cobrem todo o ciclo financeiro e operacional da sua empresa.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── GRID DE SERVIÇOS ─────────────────────────────────────── -->
+      <section class="py-20" aria-labelledby="grid-titulo">
+        <h2 id="grid-titulo" class="sr-only">Grade de todos os serviços da Nexus Prime</h2>
+        <div class="container-nexus">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {servicos.map((servico, i) => (
+              <article
+                class="group bg-white border border-[#326084]/12 rounded-2xl p-7 hover:shadow-glass-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                aria-labelledby={`servico-${servico.id}-titulo`}
+              >
+                <!-- Número e Ícone -->
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-12 h-12 rounded-xl bg-[#032542] flex items-center justify-center group-hover:bg-[#2d8bba] transition-colors duration-300 shadow-md">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" set:html={servico.icone} />
+                  </div>
+                  <span class="text-[#032542]/10 font-black text-4xl leading-none select-none">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <!-- Conteúdo -->
+                <h3 id={`servico-${servico.id}-titulo`} class="text-[#032542] text-lg font-bold mb-3 leading-snug">
+                  {servico.titulo}
+                </h3>
+                <p class="text-[#326084] text-sm leading-relaxed mb-5 flex-1">
+                  {servico.resumo}
+                </p>
+
+                <!-- Pilares -->
+                <ul class="space-y-1.5 mb-6 list-none p-0 m-0">
+                  {servico.pilares.map((p) => (
+                    <li class="flex items-center gap-2 text-xs text-[#326084]">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M20 6L9 17L4 12" stroke="#2d8bba" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- CTA -->
+                <a
+                  href={`/solucoes/${servico.id}`}
+                  id={`btn-saiba-mais-${servico.id}`}
+                  class="inline-flex items-center gap-1.5 text-[#2d8bba] text-sm font-semibold hover:gap-3 transition-all duration-200 mt-auto"
+                >
+                  Saiba Mais
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <!-- CTA inferior -->
+          <div class="mt-16 text-center bg-[#032542] rounded-2xl p-10">
+            <h3 class="text-white text-2xl font-bold mb-3">Não sabe por onde começar?</h3>
+            <p class="text-white/60 mb-6 max-w-lg mx-auto">
+              Nosso diagnóstico gratuito identifica quais soluções têm o maior impacto para o seu negócio.
+            </p>
+            <button
+              onclick="window.openDiagnosticoModal()"
+              class="btn-primary"
+              aria-haspopup="dialog"
+              aria-controls="modal-diagnostico"
+            >
+              Solicitar Diagnóstico Gratuito
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+    <Modal />
+  </body>
+</html>

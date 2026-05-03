@@ -1,0 +1,55 @@
+---
+// CredibilityBar.astro - Barra de credibilidade abaixo do Hero
+// Exibe os 3 pilares de valor da Nexus Prime em faixa sutil
+---
+
+<section
+  class="relative bg-white border-y border-[#326084]/12 shadow-sm"
+  aria-label="Pilares de valor da Nexus Prime"
+>
+  <div class="container-nexus py-0">
+    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#326084]/12">
+
+      <!-- ─── PILAR 1: Eficiência Operacional ──────────── -->
+      <div class="flex items-center gap-4 px-6 py-6 group hover:bg-[#F8FAFC] transition-colors duration-200">
+        <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-[#2d8bba]/10 flex items-center justify-center group-hover:bg-[#2d8bba]/15 transition-colors duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#2d8bba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[#032542] font-bold text-sm leading-tight">Eficiência Operacional</div>
+          <div class="text-[#326084] text-xs mt-0.5 leading-relaxed">Processos otimizados e fluxos de trabalho aprimorados</div>
+        </div>
+      </div>
+
+      <!-- ─── PILAR 2: Previsibilidade Financeira ────── -->
+      <div class="flex items-center gap-4 px-6 py-6 group hover:bg-[#F8FAFC] transition-colors duration-200">
+        <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-[#032542]/8 flex items-center justify-center group-hover:bg-[#032542]/12 transition-colors duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke="#032542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[#032542] font-bold text-sm leading-tight">Previsibilidade Financeira</div>
+          <div class="text-[#326084] text-xs mt-0.5 leading-relaxed">Gestão orçamentária e projeções com alta precisão</div>
+        </div>
+      </div>
+
+      <!-- ─── PILAR 3: Segurança Jurídica ────────────── -->
+      <div class="flex items-center gap-4 px-6 py-6 group hover:bg-[#F8FAFC] transition-colors duration-200">
+        <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-[#326084]/10 flex items-center justify-center group-hover:bg-[#326084]/15 transition-colors duration-200">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#326084" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke="#326084" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-[#032542] font-bold text-sm leading-tight">Segurança Jurídica</div>
+          <div class="text-[#326084] text-xs mt-0.5 leading-relaxed">Compliance rigoroso e proteção em todas as transações</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
