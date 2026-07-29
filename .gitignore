@@ -1,24 +1,41 @@
-# build output
+# build output & framework cache
 dist/
-# generated types
 .astro/
+.cache/
 
 # dependencies
 node_modules/
 
 # logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
+# environment variables (sensitive data)
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# OS system files (Windows & macOS)
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# jetbrains setting folder
+# IDE & Editor settings
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

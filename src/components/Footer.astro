@@ -4,42 +4,47 @@
 import { CONTACT_EMAIL, CONTACT_PHONE } from '../consts';
 ---
 
-<footer class="bg-[#032542] text-white" role="contentinfo">
+<footer class="bg-[#032542] text-white relative overflow-hidden" role="contentinfo">
+  <!-- Efeitos de iluminação decorativa ao fundo -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#2d8bba]/10 blur-[100px]"></div>
+    <div class="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-[#326084]/15 blur-[90px]"></div>
+  </div>
 
-  <!-- ─── ÁREA PRINCIPAL DO FOOTER ───────────────────────────────── -->
-  <div class="container-nexus py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+  <div class="container-nexus relative z-10 pt-16 pb-12">
+    <!-- ─── ÁREA PRINCIPAL DO FOOTER (GRID 12 COLUNAS) ───────────────── -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-16">
 
-      <!-- Coluna 1: Identidade da marca -->
-      <div class="lg:col-span-2">
+      <!-- Coluna 1: Identidade da marca (5 de 12 colunas) -->
+      <div class="md:col-span-12 lg:col-span-5 space-y-6">
         <!-- Logo -->
-        <a href="/" class="inline-flex items-center gap-3 mb-5 group" aria-label="Nexus Prime - Página inicial">
-          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-[#2d8bba]/20 border border-[#2d8bba]/30">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <a href="/" class="inline-flex items-center gap-3.5 group" aria-label="Nexus Prime - Página inicial">
+          <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#2d8bba]/30 to-[#2d8bba]/10 border border-[#2d8bba]/40 shadow-lg shadow-[#2d8bba]/10 group-hover:border-[#2d8bba] transition-all duration-300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#2d8bba" stroke-width="2" stroke-linejoin="round"/>
               <path d="M2 17L12 22L22 17" stroke="#2d8bba" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linejoin="round" opacity="0.5"/>
+              <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linejoin="round" opacity="0.6"/>
             </svg>
           </div>
-          <div class="leading-none">
-            <span class="block text-white font-bold text-xl tracking-tight">Nexus</span>
-            <span class="block text-[#2d8bba] font-semibold text-sm tracking-widest uppercase">Prime</span>
+          <div class="leading-tight">
+            <span class="block text-white font-extrabold text-2xl tracking-tight">Nexus</span>
+            <span class="block text-[#2d8bba] font-semibold text-xs tracking-[0.25em] uppercase">Prime</span>
           </div>
         </a>
 
-        <p class="text-white/60 text-sm leading-relaxed max-w-sm mb-6">
+        <p class="text-white/70 text-sm leading-relaxed max-w-md">
           Conectando estratégia, finanças e resultados. Consultoria financeira B2B de alto padrão com diagnóstico aprofundado para empresas que buscam crescimento estruturado.
         </p>
 
-        <!-- Contatos -->
-        <div class="space-y-3">
+        <!-- Contatos em Badges Interativas -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            class="flex items-center gap-3 text-white/70 hover:text-[#2d8bba] transition-colors duration-200 text-sm"
+            class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#2d8bba]/50 hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 text-xs font-medium group"
             aria-label={`Enviar e-mail para ${CONTACT_EMAIL}`}
           >
-            <div class="w-8 h-8 rounded-lg bg-white/6 border border-white/10 flex items-center justify-center flex-shrink-0">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <div class="w-6 h-6 rounded-lg bg-[#2d8bba]/20 text-[#2d8bba] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2d8bba] group-hover:text-white transition-colors duration-300">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
                 <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
               </svg>
@@ -48,11 +53,11 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from '../consts';
           </a>
           <a
             href={`tel:${CONTACT_PHONE.replace(/\D/g, '')}`}
-            class="flex items-center gap-3 text-white/70 hover:text-[#2d8bba] transition-colors duration-200 text-sm"
+            class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#2d8bba]/50 hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 text-xs font-medium group"
             aria-label={`Ligar para ${CONTACT_PHONE}`}
           >
-            <div class="w-8 h-8 rounded-lg bg-white/6 border border-white/10 flex items-center justify-center flex-shrink-0">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <div class="w-6 h-6 rounded-lg bg-[#2d8bba]/20 text-[#2d8bba] flex items-center justify-center flex-shrink-0 group-hover:bg-[#2d8bba] group-hover:text-white transition-colors duration-300">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.97 19.79 19.79 0 01.01 1.36a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 6.37a16 16 0 006.72 6.72l1.06-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2z" stroke="currentColor" stroke-width="2"/>
               </svg>
             </div>
@@ -61,10 +66,13 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from '../consts';
         </div>
       </div>
 
-      <!-- Coluna 2: Navegação -->
-      <div>
-        <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-5">Navegação</h3>
-        <ul class="space-y-3 list-none m-0 p-0">
+      <!-- Coluna 2: Navegação (3 de 12 colunas) -->
+      <div class="md:col-span-6 lg:col-span-3">
+        <div class="mb-5 inline-block">
+          <h3 class="text-white font-bold text-xs uppercase tracking-[0.2em]">Navegação</h3>
+          <div class="h-0.5 w-8 bg-[#2d8bba] mt-2 rounded-full"></div>
+        </div>
+        <ul class="space-y-3.5 list-none m-0 p-0">
           {[
             { href: '/', label: 'Home' },
             { href: '/solucoes', label: 'Soluções' },
@@ -73,53 +81,62 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from '../consts';
             <li>
               <a
                 href={link.href}
-                class="text-white/60 hover:text-[#2d8bba] text-sm transition-colors duration-200 flex items-center gap-2 group"
+                class="text-white/65 hover:text-[#2d8bba] text-sm font-medium transition-all duration-200 inline-flex items-center gap-2.5 group"
               >
-                <span class="w-0 group-hover:w-2 h-px bg-[#2d8bba] transition-all duration-300 block"></span>
-                {link.label}
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2d8bba]/40 group-hover:bg-[#2d8bba] group-hover:scale-125 transition-all duration-200"></span>
+                <span class="group-hover:translate-x-1 transition-transform duration-200">{link.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <!-- Coluna 3: Soluções -->
-      <div>
-        <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-5">Soluções</h3>
-        <ul class="space-y-3 list-none m-0 p-0">
+      <!-- Coluna 3: Soluções (4 de 12 colunas) -->
+      <div class="md:col-span-6 lg:col-span-4">
+        <div class="mb-5 inline-block">
+          <h3 class="text-white font-bold text-xs uppercase tracking-[0.2em]">Soluções</h3>
+          <div class="h-0.5 w-8 bg-[#2d8bba] mt-2 rounded-full"></div>
+        </div>
+        <ul class="space-y-3.5 list-none m-0 p-0">
           {[
             { href: '/solucoes/reestruturacao-financeira', label: 'Reestruturação Financeira' },
             { href: '/solucoes/valuation-ma', label: 'Valuation & M&A' },
             { href: '/solucoes/auditoria-processos', label: 'Auditoria de Processos' },
-            { href: '/solucoes/compliance', label: 'Compliance & Riscos' },
-            { href: '/solucoes', label: 'Ver todas →' },
+            { href: '/solucoes/compliance', label: 'Compliance & Gestão de Riscos' },
+            { href: '/solucoes', label: 'Ver todas as soluções →' },
           ].map((link) => (
             <li>
               <a
                 href={link.href}
-                class="text-white/60 hover:text-[#2d8bba] text-sm transition-colors duration-200 flex items-center gap-2 group"
+                class="text-white/65 hover:text-[#2d8bba] text-sm font-medium transition-all duration-200 inline-flex items-center gap-2.5 group"
               >
-                <span class="w-0 group-hover:w-2 h-px bg-[#2d8bba] transition-all duration-300 block"></span>
-                {link.label}
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2d8bba]/40 group-hover:bg-[#2d8bba] group-hover:scale-125 transition-all duration-200"></span>
+                <span class="group-hover:translate-x-1 transition-transform duration-200">{link.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </div>
-    </div>
-  </div>
 
-  <!-- ─── CTA FOOTER ───────────────────────────────────────────────── -->
-  <div class="border-t border-white/10">
-    <div class="container-nexus py-10">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+    </div>
+
+    <!-- ─── CARD CTA DESTACADO (GLASSMORPHISM) ───────────────────────── -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#2d8bba]/15 via-white/[0.03] to-[#2d8bba]/10 border border-white/10 p-6 sm:p-8 mb-12 shadow-2xl backdrop-blur-md">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
         <div>
-          <h4 class="text-white font-bold text-lg mb-1">Pronto para transformar sua empresa?</h4>
-          <p class="text-white/50 text-sm">Agende agora um diagnóstico estratégico gratuito.</p>
+          <span class="inline-block text-[#2d8bba] font-bold text-xs uppercase tracking-widest mb-1.5">
+            Diagnóstico Estratégico
+          </span>
+          <h4 class="text-white font-extrabold text-xl sm:text-2xl tracking-tight mb-1">
+            Pronto para transformar sua empresa?
+          </h4>
+          <p class="text-white/60 text-sm">
+            Agende agora um diagnóstico estratégico gratuito com nossos consultores.
+          </p>
         </div>
         <button
           onclick="window.openDiagnosticoModal()"
-          class="btn-primary flex-shrink-0"
+          class="btn-primary flex-shrink-0 whitespace-nowrap shadow-lg shadow-[#2d8bba]/20 hover:shadow-[#2d8bba]/40"
           aria-haspopup="dialog"
           aria-controls="modal-diagnostico"
         >
@@ -130,19 +147,19 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from '../consts';
         </button>
       </div>
     </div>
-  </div>
 
-  <!-- ─── COPYRIGHT ─────────────────────────────────────────────────── -->
-  <div class="border-t border-white/8">
-    <div class="container-nexus py-5">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-white/35 text-xs">
-        <p>
-          &copy; {new Date().getFullYear()} Nexus Prime. Todos os direitos reservados.
-        </p>
-        <p>
-          Consultoria Financeira B2B &middot; Estratégia &middot; Auditoria &middot; Resultados
-        </p>
-      </div>
+    <!-- ─── COPYRIGHT & RODAPÉ INFERIOR ───────────────────────────────── -->
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-white/40 text-xs font-medium">
+      <p>
+        &copy; {new Date().getFullYear()} Nexus Prime. Todos os direitos reservados.
+      </p>
+      <p class="flex items-center gap-2">
+        <span>Consultoria Financeira B2B</span>
+        <span>&middot;</span>
+        <span>Estratégia</span>
+        <span>&middot;</span>
+        <span>Auditoria</span>
+      </p>
     </div>
   </div>
 </footer>
